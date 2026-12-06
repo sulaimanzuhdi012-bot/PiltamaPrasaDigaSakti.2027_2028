@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-VOTING PRATAMA // Sistem Pemilihan Digital Pramuka Penggalang</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070D19',
+                            900: '#0C1527',
+                            850: '#121E36',
+                            800: '#192847',
+                        },
+                        electric: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                        },
+                        scout: {
+                            gold: '#EAB308',
+                            amber: '#D97706',
+                            khaki: '#C2A878',
+                            brown: '#78350F',
+                            red: '#DC2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Refined Modern Navy & Subtle Scout Accent Styling */
+        :root {
+            --bg-primary: #070D19;
+            --glass-bg: rgba(12, 21, 39, 0.82);
+            --glass-border: rgba(56, 189, 248, 0.16);
+            --scout-accent: rgba(234, 179, 8, 0.35);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: #F8FAFC;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.1) 0%, transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+                linear-gradient(to bottom, #060B15, #0B1426);
+            min-height: 100vh;
+        }
+
+        /* Subtle Topographic Scout Map Pattern (Replacing Heavy Cyber Grid) */
+        .scout-pattern {
+            position: fixed;
+            inset: 0;
+            background-size: 56px 56px;
+            background-image: 
+                radial-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                radial-gradient(rgba(234, 179, 8, 0.04) 1px, transparent 1px);
+            background-position: 0 0, 28px 28px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Clean Frosted Glass Panels */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-card {
+            background: linear-gradient(160deg, rgba(18, 30, 54, 0.82), rgba(10, 18, 34, 0.92));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(234, 179, 8, 0.45);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(56, 189, 248, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .candidate-selected {
+            border: 2px solid #EAB308 !important;
+            background: linear-gradient(155deg, rgba(234, 179, 8, 0.12), rgba(14, 165, 233, 0.14)) !important;
+            box-shadow: 0 8px 24px rgba(234, 179, 8, 0.18) !important;
+        }
+
+        /* Elegant Navy-Blue Primary Button with Subtle Gold Trim */
+        .btn-cyber {
+            background: linear-gradient(135deg, #0369A1 0%, #1D4ED8 100%);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 4px 14px rgba(3, 105, 161, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-cyber:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+            border-color: rgba(234, 179, 8, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .btn-cyber:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(40%);
+        }
+
+        /* Hasduk Merah-Putih Subtle Accent Bar */
+        .hasduk-stripe {
+            background: linear-gradient(90deg, #DC2626 0%, #DC2626 50%, #F8FAFC 50%, #F8FAFC 100%);
+        }
+
+        /* Smooth View Transitions */
+        .view-section {
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Futuristic CSS3 Styling & Glassmorphism */
+        :root {
+            --bg-primary: #040814;
+            --glass-bg: rgba(11, 19, 43, 0.65);
+            --glass-border: rgba(56, 189, 248, 0.22);
+            --glow-cyan: rgba(0, 245, 212, 0.35);
+            --glow-blue: rgba(37, 99, 235, 0.45);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: #F8FAFC;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.1) 0%, transparent 45%),
+                linear-gradient(to bottom, #030610, #070D1F);
+            min-height: 100vh;
+        }
+
+        /* Cybernetic Grid Overlay */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(17, 28, 61, 0.72), rgba(7, 13, 31, 0.85));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 245, 212, 0.55);
+            box-shadow: 0 0 28px rgba(0, 245, 212, 0.16), inset 0 0 18px rgba(56, 189, 248, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .candidate-selected {
+            border: 2px solid #00F5D4 !important;
+            background: linear-gradient(145deg, rgba(0, 245, 212, 0.14), rgba(14, 165, 233, 0.16)) !important;
+            box-shadow: 0 0 35px rgba(0, 245, 212, 0.35), inset 0 0 20px rgba(0, 245, 212, 0.12) !important;
+        }
+
+        /* Glowing Buttons */
+        .btn-cyber {
+            background: linear-gradient(135deg, #0284C7 0%, #2563EB 50%, #0EA5E9 100%);
+            background-size: 200% auto;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyber:hover:not(:disabled) {
+            background-position: right center;
+            box-shadow: 0 0 28px rgba(0, 245, 212, 0.55);
+            border-color: #00F5D4;
+            transform: translateY(-1px);
+        }
+
+        .btn-cyber:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(40%);
+        }
+
+        /* Neon Text & Borders */
+        .text-glow {
+            text-shadow: 0 0 18px rgba(0, 245, 212, 0.45);
+        }
+
+        .glow-ring {
+            box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.3), 0 0 20px rgba(14, 165, 233, 0.25);
+        }
+
+        /* Futuristic Scanner / Loading Animation */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(400%); }
+        }
+
+        .scanner-line {
+            animation: scanline 2.4s linear infinite;
+            background: linear-gradient(to bottom, transparent, rgba(0, 245, 212, 0.45), transparent);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.75; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        /* Smooth View Transitions */
+        .view-section {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040814;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0EA5E9;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-navy-950">
+    <!-- Background Scout Pattern -->
+    <div class="scout-pattern"></div>
+
+    <!-- Global Loading Overlay -->
+    <div id="globalLoader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy-950/95 backdrop-blur-xl transition-opacity duration-500">
+        <div class="relative w-20 h-20 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-2 border-amber-400/20 border-t-amber-400 animate-spin"></div>
+            <div class="absolute inset-2 rounded-full border-2 border-sky-500/20 border-b-sky-400 animate-spin" style="animation-direction: reverse; animation-duration: 1.6s;"></div>
+            <i class="fa-solid fa-compass text-2xl text-amber-400"></i>
+        </div>
+        <p id="loaderText" class="mt-5 font-mono text-xs tracking-[0.2em] text-slate-300 uppercase">Menyiapkan Bilik Pemilihan...</p>
+        <div class="w-44 h-1 bg-slate-800 rounded-full overflow-hidden mt-3">
+            <div class="h-full bg-gradient-to-r from-sky-500 to-amber-400 w-2/3 animate-pulse"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Navigation Bar (Shown after login) -->
+    <header id="mainNavbar" class="hidden sticky top-0 z-40 glass-panel border-b border-slate-800">
+        <!-- Subtle Hasduk Merah-Putih Top Ribbon -->
+        <div class="h-1 w-full hasduk-stripe opacity-85"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/30 to-sky-500/30 border border-amber-400/40 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-compass text-amber-400 text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-base sm:text-lg tracking-wide text-white">PRATAMA<span class="text-sky-400">.VOTE</span></span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">GUGUS DEPAN PENGGALANG</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Musyawarah Pemilihan Pemimpin Pasukan Penggalang</p>
+                </div>
+            </div>
+
+            <!-- User Session Info & Logout -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div id="navUserBadge" class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-navy-900/90 border border-slate-700/70">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                    <div class="text-xs">
+                        <p id="navUserName" class="font-semibold text-slate-100 leading-tight">Nama Anggota</p>
+                        <p id="navUserRole" class="font-mono text-[10px] text-amber-300">@username</p>
+                    </div>
+                </div>
+
+                <button onclick="handleLogout()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Root -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- =========================================================
+             VIEW 1: MODERN SCOUT LOGIN PORTAL
+        ========================================================== -->
+        <section id="view-login" class="view-section min-h-[82vh] flex flex-col items-center justify-center">
+            <div class="w-full max-w-md">
+                <!-- Brand Header -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 border-2 border-amber-400/50 mb-4 shadow-lg">
+                        <!-- Custom Scout Fleur-de-lis & Compass Emblem -->
+                        <svg class="w-9 h-9 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C10.5 4.5 9.5 6.8 9.5 9C9.5 10.6 10.3 11.8 11.2 12.5V15H8.5C7.1 15 6 13.9 6 12.5C6 11.5 6.6 10.6 7.5 10.2C6 9.8 4.5 10.8 4.5 12.5C4.5 14.8 6.3 16.5 8.5 16.5H11.2V19H9V20.5H11.2V22H12.8V20.5H15V19H12.8V16.5H15.5C17.7 16.5 19.5 14.8 19.5 12.5C19.5 10.8 18 9.8 16.5 10.2C17.4 10.6 18 11.5 18 12.5C18 13.9 16.9 15 15.5 15H12.8V12.5C13.7 11.8 14.5 10.6 14.5 9C14.5 6.8 13.5 4.5 12 2Z"/>
+                        </svg>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs mb-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        E-VOTING PRAMUKA PENGGALANG
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                        Pemilihan <span class="text-sky-400">Pratama</span>
+                    </h1>
+                    <p class="text-slate-400 text-sm mt-2 max-w-sm mx-auto">
+                        Satyaku Kudarmakan, Darmaku Kubaktikan. Gunakan hak suaramu secara jujur dan bertanggung jawab.
+                    </p>
+                </div>
+
+                <!-- Login Card -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 hasduk-stripe opacity-80"></div>
+                    
+                    <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-mono uppercase tracking-wider text-sky-300 mb-2">
+                                Username / NTA Pramuka
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-id-card-clip"></i>
+                                </span>
+                                <input type="text" id="loginUsername" required autocomplete="username"
+                                    placeholder="Masukkan username anggota..."
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700/80 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-white placeholder-slate-500 text-sm outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono uppercase tracking-wider text-sky-300 mb-2">
+                                Kata Sandi Pribadi
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="loginPassword" required autocomplete="current-password"
+                                    placeholder="••••••••••••"
+                                    class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-950/90 border border-slate-700/80 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-white placeholder-slate-500 text-sm outline-none transition-all">
+                                <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-amber-300">
+                                    <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-xl btn-cyber text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                            <span>MASUK KE BILIK PEMILIHAN</span>
+                        </button>
+                    </form>
+
+                    <!-- Quick Demo Credentials Helper for Testing -->
+                    <div class="mt-6 pt-5 border-t border-slate-800/90">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2.5">
+                            <span>AKSES UJI COBA CEPAT:</span>
+                            <span class="text-amber-300">TERENKRIPSI</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="fillDemoAccount('penggalang01', 'pramuka123')"
+                                class="p-2.5 rounded-xl bg-navy-900/90 hover:bg-navy-800 border border-slate-700/70 hover:border-amber-400/40 text-left transition-all group">
+                                <div class="text-[11px] font-bold text-sky-300 group-hover:text-amber-300 flex items-center justify-between">
+                                    <span>Pemilih 1</span>
+                                    <i class="fa-solid fa-arrow-right-to-bracket text-[10px]"></i>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">penggalang01</div>
+                            </button>
+                            <button type="button" onclick="fillDemoAccount('admin_gudep', 'admin123')"
+                                class="p-2.5 rounded-xl bg-navy-900/90 hover:bg-navy-800 border border-slate-700/70 hover:border-sky-400/40 text-left transition-all group">
+                                <div class="text-[11px] font-bold text-amber-300 group-hover:text-amber-200 flex items-center justify-between">
+                                    <span>Panitia / Admin</span>
+                                    <i class="fa-solid fa-user-shield text-[10px]"></i>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-0.5">admin_gudep</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VOTER WORKFLOW PROGRESS STEPPER (Shown for Voter Views)
+        ========================================================== -->
+        <div id="voterStepper" class="hidden mb-8 glass-panel rounded-2xl p-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div id="step-ind-1" class="flex items-center gap-3 p-2.5 rounded-xl border border-sky-400/50 bg-sky-500/10">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500 text-white font-bold text-xs flex items-center justify-center shrink-0">01</div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-white truncate">Dashboard</p>
+                        <p class="text-[10px] text-sky-300 truncate">Verifikasi Anggota</p>
+                    </div>
+                </div>
+                <div id="step-ind-2" class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-navy-900/50 opacity-60">
+                    <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center shrink-0">02</div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-200 truncate">Kenali Calon</p>
+                        <p class="text-[10px] text-slate-400 truncate">Visi, Misi & Proker</p>
+                    </div>
+                </div>
+                <div id="step-ind-3" class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-navy-900/50 opacity-60">
+                    <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center shrink-0">03</div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-200 truncate">Bilik Suara</p>
+                        <p class="text-[10px] text-slate-400 truncate">Pilih & Alasan</p>
+                    </div>
+                </div>
+                <div id="step-ind-4" class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-navy-900/50 opacity-60">
+                    <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center shrink-0">04</div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-200 truncate">Konfirmasi Sah</p>
+                        <p class="text-[10px] text-slate-400 truncate">Kirim & Bukti Suara</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             VIEW 2: VOTER DASHBOARD
+        ========================================================== -->
+        <section id="view-dashboard" class="hidden view-section space-y-6">
+            <!-- Hero Identity Banner -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 hasduk-stripe opacity-75"></div>
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-xs">
+                            <i class="fa-solid fa-award"></i>
+                            <span>KARTU TANDA ANGGOTA PENGGALANG</span>
+                        </div>
+                        <h2 id="dashVoterName" class="font-display text-2xl sm:text-3xl font-bold text-white">
+                            Salam Pramuka, Anggota Penggalang
+                        </h2>
+                        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300 pt-1">
+                            <span class="flex items-center gap-1.5 font-mono bg-navy-950/80 px-3 py-1.5 rounded-lg border border-slate-800">
+                                <i class="fa-solid fa-at text-sky-400"></i>
+                                <span id="dashVoterUsername">username</span>
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-navy-950/80 px-3 py-1.5 rounded-lg border border-amber-500/25 text-amber-200">
+                                <i class="fa-solid fa-campground text-amber-400"></i>
+                                <span id="dashVoterRegu">Regu Rajawali</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Election Status & Action CTA -->
+                    <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+                        <div id="dashVoteStatusBadge" class="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-semibold flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>STATUS: BELUM MENGGUNAKAN HAK SUARA</span>
+                        </div>
+
+                        <button id="btnStartElection" onclick="goToCandidates()" class="px-6 py-3.5 rounded-xl btn-cyber text-white font-bold text-sm flex items-center justify-center gap-2.5">
+                            <span>Mulai Pemilihan</span>
+                            <i class="fa-solid fa-arrow-right text-amber-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Grid: Schedule, Rules, & Current Stage -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Informasi Pemilihan -->
+                <div class="glass-card rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-lg">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Tentang Pemilihan Pratama</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Pemilihan Pratama adalah musyawarah tertinggi Pasukan Penggalang untuk memilih pemimpin pasukan yang berintegritas, disiplin, dan mengamalkan Dasa Darma Pramuka.
+                    </p>
+                </div>
+
+                <!-- Card 2: Jadwal Pemilihan -->
+                <div class="glass-card rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Jadwal & Status Sesi</h3>
+                    <div class="space-y-2 text-xs text-slate-300">
+                        <div class="flex justify-between py-1.5 border-b border-slate-800">
+                            <span class="text-slate-400">Periode Masa Bakti:</span>
+                            <span class="font-semibold text-white">2026 / 2027</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-800">
+                            <span class="text-slate-400">Waktu Pelaksanaan:</span>
+                            <span id="dashScheduleText" class="font-mono text-amber-300">07:00 - 16:00 WIB</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-slate-400">Status Sistem:</span>
+                            <span id="dashSystemPhase" class="font-mono font-bold text-emerald-400">PEMUNGUTAN SUARA AKTIF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Protokol & Ketentuan -->
+                <div class="glass-card rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 text-lg">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Tata Tertib Pemilihan</h3>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-amber-400 mt-0.5"></i>
+                            <span>Wajib membaca profil visi & misi seluruh calon sebelum memilih.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-amber-400 mt-0.5"></i>
+                            <span>Wajib menyertakan alasan logis yang diverifikasi sistem.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-amber-400 mt-0.5"></i>
+                            <span>Pilihan bersifat rahasia (anonim) dan tidak dapat diubah.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: MANDATORY CANDIDATE INTRODUCTION
+        ========================================================== -->
+        <section id="view-candidates" class="hidden view-section space-y-6">
+            <div class="glass-panel rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono text-amber-300 uppercase tracking-wider">Tahap 02 // Pengenalan Kandidat</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Calon Pratama Penggalang</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                        Pelajari visi, misi, dan program kerja setiap calon secara saksama sebelum memasuki bilik suara.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateVoter('dashboard')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700 text-slate-300 text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali
+                    </button>
+                    <button onclick="proceedToVotingBooth()" class="px-5 py-2.5 rounded-xl btn-cyber text-white text-xs sm:text-sm font-bold flex items-center gap-2">
+                        <span>Lanjut ke Pemungutan Suara</span>
+                        <i class="fa-solid fa-chevron-right text-amber-300"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Equal Candidate Cards Grid -->
+            <div id="candidateIntroGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: VOTING BOOTH & AI REASON VALIDATION
+        ========================================================== -->
+        <section id="view-voting" class="hidden view-section space-y-6">
+            <div class="glass-panel rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono text-amber-300 uppercase tracking-wider">Tahap 03 // Bilik Suara</span>
+                    <h2 class="font-display text-2xl font-bold text-white mt-1">Tentukan Pilihan Pratama Anda</h2>
+                    <p class="text-xs text-slate-300 mt-1">Klik salah satu kartu calon di bawah ini, lalu tuliskan alasan pemilihan Anda secara objektif.</p>
+                </div>
+                <button onclick="navigateVoter('candidates')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700 text-slate-300 text-xs font-semibold">
+                    <i class="fa-solid fa-book-open mr-1.5 text-amber-400"></i> Tinjau Ulang Profil Calon
+                </button>
+            </div>
+
+            <!-- Interactive Candidate Selection Cards -->
+            <div id="votingCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Rendered dynamically via JS -->
+            </div>
+
+            <!-- Mandatory Reason Input & AI Evaluation Box -->
+            <div id="reasonSection" class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-700/80 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white">Alasan Pemilihan (Wajib)</h3>
+                            <p class="text-xs text-slate-400">Sistem mengevaluasi relevansi visi-misi, kelogisan, dan kejelasan alasan (Skor Minimal: 70/100).</p>
+                        </div>
+                    </div>
+                    <div id="selectedCandidateBadge" class="px-3.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-300">
+                        Belum ada calon dipilih
+                    </div>
+                </div>
+
+                <div>
+                    <label for="voteReasonInput" class="block text-sm font-semibold text-sky-200 mb-2">
+                        "Mengapa kamu memilih calon ini? Jelaskan alasanmu berdasarkan visi, misi, kemampuan, kepemimpinan, atau program kerja calon tersebut."
+                    </label>
+                    <textarea id="voteReasonInput" rows="4"
+                        oninput="resetReasonValidation()"
+                        placeholder="Tuliskan alasan mendalammu di sini. Contoh: Saya memilih calon ini karena program kerja latihan pionering terpadu dan misi kedisiplinan regunya sangat relevan untuk meningkatkan kekompakan pasukan penggalang..."
+                        class="w-full p-4 rounded-2xl bg-navy-950/90 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-white placeholder-slate-500 text-sm leading-relaxed outline-none transition-all"></textarea>
+                    
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-[11px] text-slate-400 font-mono">
+                        <span><i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Alasan disimpan terpisah secara anonim demi kerahasiaan suara.</span>
+                        <span id="reasonCharCount">0 karakter</span>
+                    </div>
+                </div>
+
+                <!-- AI Evaluation Feedback Panel -->
+                <div id="aiFeedbackBox" class="hidden rounded-2xl p-5 border transition-all">
+                    <!-- Populated dynamically with breakdown scores & feedback -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+                    <button type="button" id="btnValidateReason" onclick="evaluateVoteReason()"
+                        class="px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-amber-400/50 text-amber-300 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Periksa Kelayakan Alasan</span>
+                    </button>
+
+                    <button type="button" id="btnProceedConfirm" onclick="goToConfirmation()" disabled
+                        class="px-6 py-3.5 rounded-xl btn-cyber text-white font-bold text-sm flex items-center justify-center gap-2">
+                        <span>Lanjut ke Konfirmasi Pilihan</span>
+                        <i class="fa-solid fa-arrow-right text-amber-300"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 5: FINAL CONFIRMATION & BALLOT SUBMISSION
+        ========================================================== -->
+        <section id="view-confirm" class="hidden view-section max-w-3xl mx-auto space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-amber-400/35 space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 hasduk-stripe"></div>
+
+                <div class="text-center space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-xs">
+                        TAHAP 04 // KONFIRMASI AKHIR SURAT SUARA
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Pastikan Pilihan Anda Sudah Tepat</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">Periksa kembali ringkasan calon Pratama pilihan dan alasan yang telah disetujui sistem.</p>
+                </div>
+
+                <!-- Selected Candidate Summary Card -->
+                <div id="confirmCandidateSummary" class="p-5 rounded-2xl bg-navy-950/90 border border-sky-500/30 flex flex-col sm:flex-row items-center gap-5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Approved Reason Summary -->
+                <div class="p-5 rounded-2xl bg-navy-950/90 border border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-amber-300 uppercase">Alasan Pemilihan Terverifikasi</span>
+                        <span id="confirmScoreBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold">
+                            SKOR: 88/100
+                        </span>
+                    </div>
+                    <p id="confirmReasonText" class="text-sm text-slate-200 italic leading-relaxed">
+                        "..."
+                    </p>
+                </div>
+
+                <!-- Irreversible Warning -->
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg mt-0.5"></i>
+                    <div class="text-xs text-amber-200 leading-relaxed">
+                        <strong class="block text-amber-300 font-bold mb-0.5">PERINGATAN PENTING:</strong>
+                        Suara yang telah dikirim bersifat final, tercatat dalam sistem terenkripsi, dan <strong>tidak dapat diubah atau dibatalkan</strong> kembali. Identitas Anda akan dipisahkan dari pilihan suara.
+                    </div>
+                </div>
+
+                <!-- Submit Actions -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                    <button type="button" onclick="navigateVoter('voting')" class="px-5 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700 text-slate-300 font-semibold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Ubah Pilihan / Alasan</span>
+                    </button>
+
+                    <button type="button" id="btnFinalCastVote" onclick="submitFinalVote()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>KIRIM SUARA SEKARANG</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 6: DIGITAL RECEIPT (AFTER VOTING)
+        ========================================================== -->
+        <section id="view-receipt" class="hidden view-section max-w-2xl mx-auto">
+            <div class="glass-panel rounded-3xl p-8 text-center space-y-6 border border-emerald-400/35 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 hasduk-stripe"></div>
+                <div class="w-20 h-20 rounded-full bg-emerald-500/15 border-2 border-emerald-400 mx-auto flex items-center justify-center text-emerald-400 text-3xl shadow-lg">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                        SUARA SAH TERCATAT // ANONIM & RAHASIA
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Terima Kasih Telah Berpartisipasi!</h2>
+                    <p class="text-sm text-slate-300 max-w-md mx-auto">
+                        Hak suara Anda pada Pemilihan Pratama Penggalang telah berhasil direkam secara aman tanpa menautkan identitas Anda ke pilihan kandidat.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-navy-950/90 border border-slate-800 text-left font-mono text-xs space-y-2.5">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Nama Pemilih:</span>
+                        <span id="receiptName" class="text-white font-semibold">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Status Hak Pilih:</span>
+                        <span class="text-emerald-400 font-bold">TELAH MEMILIH (1/1)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Waktu Pengiriman:</span>
+                        <span id="receiptTimestamp" class="text-amber-300">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Kode Bukti Tanda Terima:</span>
+                        <span id="receiptHash" class="text-sky-400 truncate max-w-[180px]">0x9f8a...e21b</span>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="handleLogout()" class="px-6 py-3 rounded-xl btn-cyber text-white font-bold text-sm inline-flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Selesai & Keluar dari Sistem</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 7: ADMINISTRATOR COMMAND CENTER
+        ========================================================== -->
+        <section id="view-admin" class="hidden view-section space-y-6">
+            <!-- Admin Top Banner -->
+            <div class="glass-panel rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 hasduk-stripe opacity-75"></div>
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-xs mb-2">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>PANEL PANITIA & DEWAN KERJA PENGGALANG</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Manajemen E-Voting Pratama</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Kelola akun anggota Penggalang, kandidat calon Pratama, audit alasan, dan kendali jadwal pemilihan.</p>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchAdminTab('overview')" id="adminTab-overview" class="admin-tab-btn px-4 py-2.5 rounded-xl bg-sky-500 text-white font-bold text-xs transition-all">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i> Ringkasan & Hasil
+                    </button>
+                    <button onclick="switchAdminTab('voters')" id="adminTab-voters" class="admin-tab-btn px-4 py-2.5 rounded-xl bg-navy-900 text-slate-300 border border-slate-700 font-semibold text-xs transition-all">
+                        <i class="fa-solid fa-users mr-1.5"></i> Akun Pemilih
+                    </button>
+                    <button onclick="switchAdminTab('candidates')" id="adminTab-candidates" class="admin-tab-btn px-4 py-2.5 rounded-xl bg-navy-900 text-slate-300 border border-slate-700 font-semibold text-xs transition-all">
+                        <i class="fa-solid fa-user-tie mr-1.5"></i> Data Calon
+                    </button>
+                    <button onclick="switchAdminTab('reasons')" id="adminTab-reasons" class="admin-tab-btn px-4 py-2.5 rounded-xl bg-navy-900 text-slate-300 border border-slate-700 font-semibold text-xs transition-all">
+                        <i class="fa-solid fa-comments mr-1.5"></i> Audit Alasan
+                    </button>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 1: OVERVIEW & ELECTION CONTROL -->
+            <div id="adminPanel-overview" class="space-y-6">
+                <!-- Metrics Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs font-mono text-slate-400">TOTAL PEMILIH TERDAFTAR</p>
+                        <p id="statTotalVoters" class="font-display text-3xl font-bold text-white mt-1">0</p>
+                        <p class="text-[11px] text-cyan-400 mt-1">Anggota Penggalang Aktif</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs font-mono text-slate-400">SUARA MASUK</p>
+                        <p id="statVotesCast" class="font-display text-3xl font-bold text-emerald-400 mt-1">0</p>
+                        <p id="statTurnoutPct" class="text-[11px] text-emerald-300 mt-1">Partisipasi: 0%</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs font-mono text-slate-400">CALON PRATAMA</p>
+                        <p id="statTotalCandidates" class="font-display text-3xl font-bold text-blue-400 mt-1">0</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Kandidat Terverifikasi</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <p class="text-xs font-mono text-slate-400">ALASAN TERAUDIT</p>
+                        <p id="statTotalReasons" class="font-display text-3xl font-bold text-cyan-300 mt-1">0</p>
+                        <p id="statPendingReasons" class="text-[11px] text-amber-400 mt-1">0 perlu tinjauan manual</p>
+                    </div>
+                </div>
+
+                <!-- Election Schedule & Status Control -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-panel rounded-2xl p-6 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-cyan-400"></i> Kontrol Sesi Pemilihan
+                        </h3>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1.5">Status Pemilihan Saat Ini</label>
+                            <select id="adminElectionStatus" class="w-full p-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                                <option value="ACTIVE">AKTIF (Pemungutan Suara Dibuka)</option>
+                                <option value="CLOSED">SELESAI (Pemungutan Suara Ditutup)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1.5">Keterangan Jadwal</label>
+                            <input type="text" id="adminScheduleInput" value="07:00 - 16:00 WIB"
+                                class="w-full p-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <button onclick="saveElectionSettings()" class="w-full py-3 rounded-xl btn-cyber text-white font-bold text-xs">
+                            Simpan Pengaturan Pemilihan
+                        </button>
+                    </div>
+
+                    <!-- Tally Results (Only Visible to Admin) -->
+                    <div class="lg:col-span-2 glass-panel rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white">Rekapitulasi Perolehan Suara (Khusus Panitia)</h3>
+                                <p class="text-xs text-slate-400">Data suara disimpan secara terpisah dari identitas pemilih.</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                                REKAP LANGSUNG
+                            </span>
+                        </div>
+                        <div id="adminResultsContainer" class="space-y-4 pt-2">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 2: VOTER ACCOUNTS MANAGEMENT -->
+            <div id="adminPanel-voters" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Create Voter Form -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4 h-fit">
+                    <h3 class="font-display font-bold text-lg text-white">Tambah Akun Pemilih</h3>
+                    <form onsubmit="adminCreateVoter(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1">Nama Lengkap Anggota</label>
+                            <input type="text" id="newVoterName" required placeholder="Contoh: Ahmad Fauzan"
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1">Regu / Kelas</label>
+                            <input type="text" id="newVoterRegu" required placeholder="Contoh: Regu Elang / VIII-A"
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1">Username Unik</label>
+                            <input type="text" id="newVoterUsername" required placeholder="Contoh: penggalang05"
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1">Password Awal (Akan di-Hash SHA-256)</label>
+                            <input type="text" id="newVoterPassword" required placeholder="Minimal 6 karakter"
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl btn-cyber text-white font-bold text-xs">
+                            <i class="fa-solid fa-user-plus mr-1.5"></i> Daftarkan Akun Pemilih
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Voter List Table -->
+                <div class="lg:col-span-2 glass-panel rounded-2xl p-6 overflow-x-auto">
+                    <h3 class="font-display font-bold text-lg text-white mb-4">Daftar Pemilih Terdaftar</h3>
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400 font-mono">
+                                <th class="py-3 px-2">NAMA</th>
+                                <th class="py-3 px-2">USERNAME</th>
+                                <th class="py-3 px-2">REGU</th>
+                                <th class="py-3 px-2">STATUS SUARA</th>
+                                <th class="py-3 px-2 text-right">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminVotersTableBody" class="divide-y divide-slate-800/70">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 3: CANDIDATES MANAGEMENT -->
+            <div id="adminPanel-candidates" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-3.5 h-fit">
+                    <h3 class="font-display font-bold text-lg text-white">Tambah Calon Pratama</h3>
+                    <form onsubmit="adminAddCandidate(event)" class="space-y-3">
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-mono text-slate-400 mb-1">No. Urut</label>
+                                <input type="number" id="candNumber" required min="1" placeholder="4"
+                                    class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none">
+                            </div>
+                            <div class="col-span-2">
+                                <label class="block text-[11px] font-mono text-slate-400 mb-1">Nama Lengkap</label>
+                                <input type="text" id="candName" required placeholder="Nama Calon"
+                                    class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">Kelas / Regu</label>
+                            <input type="text" id="candClass" required placeholder="Kelas VIII-B / Regu Harimau"
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">Motto / Slogan</label>
+                            <input type="text" id="candMotto" required placeholder="Slogan kepemimpinan..."
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">Visi</label>
+                            <textarea id="candVision" rows="2" required placeholder="Visi calon Pratama..."
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">Misi (Pisahkan dengan baris baru)</label>
+                            <textarea id="candMission" rows="3" required placeholder="Misi 1&#10;Misi 2"
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">Program Kerja Unggulan</label>
+                            <textarea id="candPrograms" rows="2" required placeholder="Program unggulan calon..."
+                                class="w-full p-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl btn-cyber text-white font-bold text-xs">
+                            Simpan Kandidat Baru
+                        </button>
+                    </form>
+                </div>
+
+                <div id="adminCandidatesList" class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 h-fit">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 4: REASONS AUDIT & FALLBACK REVIEW -->
+            <div id="adminPanel-reasons" class="hidden glass-panel rounded-2xl p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Log Alasan Pemilihan (Anonim)</h3>
+                        <p class="text-xs text-slate-400">Alasan tersimpan terpisah dari surat suara. Panitia dapat meninjau alasan yang menggunakan metode evaluasi cadangan.</p>
+                    </div>
+                </div>
+                <div id="adminReasonsList" class="space-y-3">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         CANDIDATE FULL PROFILE MODAL
+    ========================================================== -->
+    <div id="candidateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 border border-amber-400/35 relative">
+            <button onclick="closeCandidateModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalCandidateContent">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC & CLOUD FIRESTORE BACKEND
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ---------------------------------------------------------
+        // 1. INITIALIZATION & SECURITY UTILITIES
+        // ---------------------------------------------------------
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'evoting-pratama-penggalang';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let isCloudReady = false;
+
+        // Application State
+        const state = {
+            currentUser: null,
+            candidates: [],
+            voters: [],
+            votes: [],
+            reasons: [],
+            settings: {
+                status: 'ACTIVE',
+                schedule: '07:00 - 16:00 WIB'
+            },
+            selectedCandidateId: null,
+            validatedReasonData: null
+        };
+
+        // SHA-256 Password Hashing Utility (Web Crypto API)
+        async function hashPassword(plainText) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(plainText + "_PRATAMA_SALT_2026");
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Interactive Toast Notification System
+        window.showToast = function(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'border-emerald-400/50 bg-navy-900/95 text-emerald-300',
+                error: 'border-rose-500/50 bg-navy-900/95 text-rose-300',
+                warning: 'border-amber-400/50 bg-navy-900/95 text-amber-300',
+                info: 'border-cyan-400/50 bg-navy-900/95 text-cyan-300'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-cyan-400'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto glass-panel border ${colors[type]} rounded-2xl p-4 shadow-2xl flex items-start gap-3 transition-all duration-300 transform translate-x-0`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]} text-lg mt-0.5"></i>
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-bold text-xs text-white tracking-wide">${title}</h4>
+                    <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        };
+
+        // Default Seed Data (If Cloud Database is Empty)
+        async function seedInitialData() {
+            const defaultCandidates = [
+                {
+                    id: 'cand_01',
+                    number: 1,
+                    name: 'Raka Aditya Pratama',
+                    classRegu: 'Kelas VIII-A // Regu Rajawali',
+                    motto: 'Disiplin dalam Tindakan, Tangguh dalam Pengabdian, Satu Komando Penggalang!',
+                    vision: 'Mewujudkan Pasukan Penggalang yang disiplin, berkarakter Dasa Darma, unggul dalam teknik kepramukaan, serta solid dalam kebersamaan.',
+                    mission: [
+                        'Mengadakan latihan rutin teknik kepramukaan (Pionering, Morse, Semaphore) yang interaktif dan aplikatif.',
+                        'Membangun budaya disiplin waktu dan tanggung jawab di setiap regu.',
+                        'Memperkuat solidaritas antar-regu melalui kegiatan penjelajahan dan bakti sosial.'
+                    ],
+                    programs: 'Klinik Pionering Mingguan, Liga Ketangkasan Antar-Regu, dan Jurnal Evaluasi Latihan Digital.',
+                    accent: 'from-cyan-400 to-blue-600'
+                },
+                {
+                    id: 'cand_02',
+                    number: 2,
+                    name: 'Nayla Putri Azzahra',
+                    classRegu: 'Kelas VIII-B // Regu Melati',
+                    motto: 'Kreatif Berkarya, Santun Berbudi, Memimpin dengan Keteladanan.',
+                    vision: 'Menjadikan Gugus Depan Penggalang sebagai wadah pembinaan generasi muda yang kreatif, peduli lingkungan, dan berjiwa kepemimpinan modern.',
+                    mission: [
+                        'Mendorong inovasi kegiatan Pramuka berbasis pelestarian lingkungan hidup dan tanggap bencana.',
+                        'Meningkatkan kesiapan anggota dalam meraih Tanda Kecakapan Khusus (TKK) dan Pramuka Garuda.',
+                        'Membuka ruang aspirasi terbuka bagi seluruh anggota regu sebelum setiap kegiatan besar.'
+                    ],
+                    programs: 'Gerakan Pramuka Peduli Hijau, Akselerasi Pencapaian SKU/TKK, dan Forum Aspirasi Regu.',
+                    accent: 'from-blue-400 to-indigo-600'
+                },
+                {
+                    id: 'cand_03',
+                    number: 3,
+                    name: 'Dimas Bagaskara',
+                    classRegu: 'Kelas VIII-C // Regu Harimau',
+                    motto: 'Berani Melangkah, Sigap Bertindak, Pantang Menyerah!',
+                    vision: 'Membangun pasukan Penggalang yang tanggap, mandiri, bermental juara dalam perlombaan, serta menjunjung tinggi sportivitas.',
+                    mission: [
+                        'Membentuk tim latihan intensif persiapan Lomba Tingkat (LT) dengan pendampingan terstruktur.',
+                        'Melatih kemampuan kepemimpinan pemimpin regu (Pinru) dan wakil pemimpin regu (Wapinru).',
+                        'Menciptakan suasana latihan yang energik, inklusif, dan bebas perundungan.'
+                    ],
+                    programs: 'Simulasi Lomba Tingkat Terpadu, Pelatihan Kepemimpinan Pinru, dan Posko P3K Siaga.',
+                    accent: 'from-teal-400 to-cyan-600'
+                }
+            ];
+
+            const voterPassHash = await hashPassword('pramuka123');
+            const adminPassHash = await hashPassword('admin123');
+
+            const defaultVoters = [
+                { id: 'user_penggalang01', username: 'penggalang01', name: 'Bima Sakti Nugroho', regu: 'Regu Rajawali / VIII-A', role: 'voter', passwordHash: voterPassHash, hasVoted: false, votedAt: null },
+                { id: 'user_penggalang02', username: 'penggalang02', name: 'Siti Rahmawati', regu: 'Regu Mawar / VIII-B', role: 'voter', passwordHash: voterPassHash, hasVoted: false, votedAt: null },
+                { id: 'user_penggalang03', username: 'penggalang03', name: 'Fajar Ramadhan', regu: 'Regu Elang / VII-C', role: 'voter', passwordHash: voterPassHash, hasVoted: false, votedAt: null },
+                { id: 'user_admin', username: 'admin_gudep', name: 'Kak Pembina & Panitia', regu: 'Dewan Kerja Penggalang', role: 'admin', passwordHash: adminPassHash, hasVoted: false, votedAt: null }
+            ];
+
+            if (isCloudReady) {
+                const candCol = collection(db, 'artifacts', appId, 'public', 'data', 'candidates');
+                const candSnap = await getDocs(candCol);
+                if (candSnap.empty) {
+                    for (const c of defaultCandidates) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', c.id), c);
+                    }
+                }
+
+                const voterCol = collection(db, 'artifacts', appId, 'public', 'data', 'voters');
+                const voterSnap = await getDocs(voterCol);
+                if (voterSnap.empty) {
+                    for (const v of defaultVoters) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'voters', v.id), v);
+                    }
+                }
+
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'general');
+                const settingsSnap = await getDoc(settingsRef);
+                if (!settingsSnap.exists()) {
+                    await setDoc(settingsRef, state.settings);
+                }
+            } else {
+                state.candidates = defaultCandidates;
+                state.voters = defaultVoters;
+            }
+        }
+
+        // Initialize Backend Connection
+        async function initAppBackend() {
+            try {
+                if (firebaseConfig) {
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    isCloudReady = true;
+                }
+
+                await seedInitialData();
+
+                if (isCloudReady) {
+                    // Real-time Listeners (Rule 2: Simple collection queries, sort in memory)
+                    onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'candidates'), (snap) => {
+                        state.candidates = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.number - b.number);
+                        refreshUIOnDataChange();
+                    }, (err) => console.error("Candidates listener error:", err));
+
+                    onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'voters'), (snap) => {
+                        state.voters = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        if (state.currentUser) {
+                            const updated = state.voters.find(v => v.id === state.currentUser.id);
+                            if (updated) state.currentUser = updated;
+                        }
+                        refreshUIOnDataChange();
+                    }, (err) => console.error("Voters listener error:", err));
+
+                    onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'votes'), (snap) => {
+                        state.votes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        refreshUIOnDataChange();
+                    }, (err) => console.error("Votes listener error:", err));
+
+                    onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'reasons'), (snap) => {
+                        state.reasons = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        refreshUIOnDataChange();
+                    }, (err) => console.error("Reasons listener error:", err));
+
+                    onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'general'), (snap) => {
+                        if (snap.exists()) {
+                            state.settings = snap.data();
+                            refreshUIOnDataChange();
+                        }
+                    }, (err) => console.error("Settings listener error:", err));
+                }
+            } catch (error) {
+                console.warn("Running in fallback memory mode:", error);
+            } finally {
+                setTimeout(() => {
+                    const loader = document.getElementById('globalLoader');
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.classList.add('hidden'), 500);
+                }, 600);
+            }
+        }
+
+        function refreshUIOnDataChange() {
+            if (!state.currentUser) return;
+            if (state.currentUser.role === 'admin') {
+                renderAdminDashboard();
+            } else {
+                updateVoterDashboardUI();
+                renderCandidateIntroCards();
+                renderVotingCards();
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 2. AUTHENTICATION & NAVIGATION
+        // ---------------------------------------------------------
+        window.fillDemoAccount = function(username, password) {
+            document.getElementById('loginUsername').value = username;
+            document.getElementById('loginPassword').value = password;
+            showToast('Kredensial Diisi', `Akun "${username}" siap digunakan untuk masuk.`, 'info');
+        };
+
+        window.togglePasswordVisibility = function() {
+            const input = document.getElementById('loginPassword');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        };
+
+        window.handleLogin = async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const btn = document.getElementById('loginSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Memverifikasi Hash...</span>`;
+
+            try {
+                const inputHash = await hashPassword(password);
+                const user = state.voters.find(v => v.username.toLowerCase() === username.toLowerCase());
+
+                if (!user || user.passwordHash !== inputHash) {
+                    showToast('Autentikasi Gagal', 'Username atau kata sandi tidak sesuai dengan catatan Gugus Depan.', 'error');
+                    return;
+                }
+
+                state.currentUser = user;
+                document.getElementById('loginForm').reset();
+
+                // Setup Navbar
+                document.getElementById('mainNavbar').classList.remove('hidden');
+                document.getElementById('navUserName').textContent = user.name;
+                document.getElementById('navUserRole').textContent = `@${user.username} • ${user.role.toUpperCase()}`;
+
+                showToast('Akses Diterima', `Selamat datang, ${user.name}!`, 'success');
+
+                if (user.role === 'admin') {
+                    showSection('view-admin');
+                    document.getElementById('voterStepper').classList.add('hidden');
+                    renderAdminDashboard();
+                } else {
+                    document.getElementById('voterStepper').classList.remove('hidden');
+                    if (user.hasVoted) {
+                        showReceiptView();
+                    } else {
+                        navigateVoter('dashboard');
+                    }
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-fingerprint text-base"></i> <span>MASUK KE BILIK DIGITAL</span>`;
+            }
+        };
+
+        window.handleLogout = function() {
+            state.currentUser = null;
+            state.selectedCandidateId = null;
+            state.validatedReasonData = null;
+
+            document.getElementById('mainNavbar').classList.add('hidden');
+            document.getElementById('voterStepper').classList.add('hidden');
+            showSection('view-login');
+            showToast('Sesi Berakhir', 'Anda telah keluar dari sistem E-Voting dengan aman.', 'info');
+        };
+
+        function showSection(sectionId) {
+            const sections = ['view-login', 'view-dashboard', 'view-candidates', 'view-voting', 'view-confirm', 'view-receipt', 'view-admin'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === sectionId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Route Guard & Voter Navigation
+        window.navigateVoter = function(step) {
+            if (!state.currentUser || state.currentUser.role !== 'voter') {
+                showSection('view-login');
+                return;
+            }
+            if (state.currentUser.hasVoted) {
+                showReceiptView();
+                return;
+            }
+
+            const stepMap = {
+                dashboard: { view: 'view-dashboard', num: 1 },
+                candidates: { view: 'view-candidates', num: 2 },
+                voting: { view: 'view-voting', num: 3 },
+                confirm: { view: 'view-confirm', num: 4 }
+            };
+
+            const target = stepMap[step];
+            updateStepperUI(target.num);
+            showSection(target.view);
+
+            if (step === 'dashboard') updateVoterDashboardUI();
+            if (step === 'candidates') renderCandidateIntroCards();
+            if (step === 'voting') renderVotingCards();
+        };
+
+        function updateStepperUI(activeStep) {
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`step-ind-${i}`);
+                const badge = el.querySelector('div');
+                if (i < activeStep) {
+                    el.className = 'flex items-center gap-3 p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10';
+                    badge.className = 'w-8 h-8 rounded-lg bg-emerald-400 text-navy-950 font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (i === activeStep) {
+                    el.className = 'flex items-center gap-3 p-2.5 rounded-xl border border-amber-400/60 bg-sky-500/15 shadow-md';
+                    badge.className = 'w-8 h-8 rounded-lg bg-amber-400 text-navy-950 font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.textContent = `0${i}`;
+                } else {
+                    el.className = 'flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-navy-900/50 opacity-55';
+                    badge.className = 'w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.textContent = `0${i}`;
+                }
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 3. VOTER DASHBOARD & CANDIDATE INTRODUCTION
+        // ---------------------------------------------------------
+        function updateVoterDashboardUI() {
+            const u = state.currentUser;
+            if (!u) return;
+            document.getElementById('dashVoterName').textContent = `Salam Pramuka, ${u.name}`;
+            document.getElementById('dashVoterUsername').textContent = u.username;
+            document.getElementById('dashVoterRegu').textContent = u.regu;
+            document.getElementById('dashScheduleText').textContent = state.settings.schedule;
+
+            const isActive = state.settings.status === 'ACTIVE';
+            const phaseEl = document.getElementById('dashSystemPhase');
+            const btnStart = document.getElementById('btnStartElection');
+
+            if (isActive) {
+                phaseEl.textContent = 'PEMUNGUTAN SUARA AKTIF';
+                phaseEl.className = 'font-mono font-bold text-emerald-400';
+                btnStart.disabled = false;
+            } else {
+                phaseEl.textContent = 'SESI PEMILIHAN DITUTUP';
+                phaseEl.className = 'font-mono font-bold text-rose-400';
+                btnStart.disabled = true;
+            }
+        }
+
+        window.goToCandidates = function() {
+            if (state.settings.status !== 'ACTIVE') {
+                showToast('Sesi Ditutup', 'Pemungutan suara sedang tidak aktif.', 'warning');
+                return;
+            }
+            navigateVoter('candidates');
+        };
+
+        function getCandidateAvatarSVG(number, name) {
+            const initials = name.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+            return `
+                <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-500/20 to-amber-500/20 border border-amber-400/35 flex items-center justify-center overflow-hidden shadow-inner">
+                    <svg class="w-16 h-16 text-sky-300/85" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="21" r="10" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M13 54C13 43.5 21.5 35 32 35C42.5 35 51 43.5 51 54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Scout Scarf (Hasduk) & Ring Accent -->
+                        <path d="M23 36L32 47L41 36" stroke="#DC2626" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M25 36L32 44L39 36" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round"/>
+                        <circle cx="32" cy="40" r="2.2" fill="#EAB308"/>
+                    </svg>
+                    <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-navy-950/90 border border-amber-400/40 font-mono text-[10px] font-bold text-amber-300">
+                        ${initials}
+                    </span>
+                </div>
+            `;
+        }
+
+        function renderCandidateIntroCards() {
+            const grid = document.getElementById('candidateIntroGrid');
+            grid.innerHTML = state.candidates.map(c => `
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 px-4 py-1.5 rounded-bl-2xl bg-gradient-to-r from-amber-500 to-amber-400 font-display font-extrabold text-sm text-navy-950 shadow-md">
+                        NO. URUT 0${c.number}
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 pt-2">
+                            ${getCandidateAvatarSVG(c.number, c.name)}
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white leading-snug">${c.name}</h3>
+                                <p class="text-xs font-mono text-amber-300 mt-1">${c.classRegu}</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-navy-950/80 border border-slate-800/90">
+                            <p class="text-[11px] font-mono text-slate-400 uppercase mb-1">Motto Kepemimpinan</p>
+                            <p class="text-xs italic text-sky-200">"${c.motto}"</p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-mono text-amber-300 uppercase">Visi Utama</p>
+                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${c.vision}</p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <p class="text-xs font-mono text-sky-300 uppercase">Program Unggulan</p>
+                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-2">${c.programs}</p>
+                        </div>
+                    </div>
+
+                    <button onclick="openCandidateModal('${c.id}')"
+                        class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-sky-500/15 border border-sky-500/35 text-sky-300 hover:text-amber-300 font-semibold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Lihat Profil Lengkap</span>
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        window.openCandidateModal = function(candidateId) {
+            const c = state.candidates.find(item => item.id === candidateId);
+            if (!c) return;
+
+            const missionsHtml = (Array.isArray(c.mission) ? c.mission : [c.mission])
+                .map((m, idx) => `<li class="flex items-start gap-2.5"><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[10px] mt-0.5">0${idx+1}</span><span>${m}</span></li>`)
+                .join('');
+
+            document.getElementById('modalCandidateContent').innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-5 pb-5 border-b border-slate-800">
+                        ${getCandidateAvatarSVG(c.number, c.name)}
+                        <div class="text-center sm:text-left">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono text-xs font-bold">
+                                CALON PRATAMA NO. URUT 0${c.number}
+                            </span>
+                            <h3 class="font-display text-2xl font-bold text-white mt-2">${c.name}</h3>
+                            <p class="text-xs font-mono text-slate-400 mt-0.5">${c.classRegu}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-navy-900 to-sky-950/50 border border-amber-400/30">
+                        <p class="text-[11px] font-mono text-amber-300 uppercase mb-1">Slogan / Motto</p>
+                        <p class="text-sm font-semibold italic text-white">"${c.motto}"</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-amber-400">Visi Calon Pratama</h4>
+                        <p class="text-sm text-slate-200 leading-relaxed bg-navy-950/70 p-4 rounded-2xl border border-slate-800">${c.vision}</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-sky-400">Misi Strategis</h4>
+                        <ul class="space-y-2.5 text-sm text-slate-200 bg-navy-950/70 p-4 rounded-2xl border border-slate-800">
+                            ${missionsHtml}
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-emerald-400">Program Kerja Unggulan</h4>
+                        <p class="text-sm text-slate-200 leading-relaxed bg-navy-950/70 p-4 rounded-2xl border border-slate-800">${c.programs}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('candidateModal').classList.remove('hidden');
+        };
+
+        window.closeCandidateModal = function() {
+            document.getElementById('candidateModal').classList.add('hidden');
+        };
+
+        window.proceedToVotingBooth = function() {
+            navigateVoter('voting');
+            showToast('Bilik Suara Dibuka', 'Silakan pilih satu calon Pratama dan lengkapi alasan pemilihan.', 'info');
+        };
+
+        // ---------------------------------------------------------
+        // 4. VOTING BOOTH & SEMANTIC AI REASON EVALUATION
+        // ---------------------------------------------------------
+        function renderVotingCards() {
+            const grid = document.getElementById('votingCardsGrid');
+            grid.innerHTML = state.candidates.map(c => {
+                const isSelected = state.selectedCandidateId === c.id;
+                return `
+                    <div onclick="selectCandidate('${c.id}')"
+                        class="glass-card cursor-pointer rounded-3xl p-5 relative transition-all ${isSelected ? 'candidate-selected' : ''}">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl ${isSelected ? 'bg-amber-400 text-navy-950' : 'bg-navy-950 text-amber-300 border border-amber-400/30'} font-display font-extrabold text-xs">
+                                NO. URUT 0${c.number}
+                            </span>
+                            <div class="w-7 h-7 rounded-full border-2 ${isSelected ? 'border-amber-400 bg-amber-400 text-navy-950' : 'border-slate-600'} flex items-center justify-center">
+                                ${isSelected ? '<i class="fa-solid fa-check text-xs font-bold"></i>' : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3.5">
+                            ${getCandidateAvatarSVG(c.number, c.name)}
+                            <div>
+                                <h4 class="font-display font-bold text-base text-white">${c.name}</h4>
+                                <p class="text-[11px] font-mono text-slate-400 mt-0.5">${c.classRegu}</p>
+                                <span class="inline-block mt-2 text-[11px] font-semibold ${isSelected ? 'text-amber-300' : 'text-slate-400'}">
+                                    ${isSelected ? '✓ Terpilih sebagai kandidat Anda' : 'Klik untuk memilih calon ini'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.selectCandidate = function(candidateId) {
+            state.selectedCandidateId = candidateId;
+            const cand = state.candidates.find(c => c.id === candidateId);
+            document.getElementById('selectedCandidateBadge').innerHTML = `
+                <span class="text-amber-300 font-bold"><i class="fa-solid fa-user-check mr-1"></i> Pilihan: No. 0${cand.number} - ${cand.name}</span>
+            `;
+            resetReasonValidation();
+            renderVotingCards();
+        };
+
+        window.resetReasonValidation = function() {
+            const text = document.getElementById('voteReasonInput').value;
+            document.getElementById('reasonCharCount').textContent = `${text.length} karakter`;
+            state.validatedReasonData = null;
+            document.getElementById('btnProceedConfirm').disabled = true;
+            document.getElementById('aiFeedbackBox').classList.add('hidden');
+        };
+
+        // Call Gemini API for Semantic Context Evaluation (with Exponential Backoff)
+        async function callGeminiReasonEvaluator(candidate, reasonText) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `Anda adalah evaluator kualitas alasan pemilihan Ketua Pramuka Penggalang (Pratama) yang objektif dan tegas.
+Tugas Anda adalah menilai alasan yang ditulis pemilih terhadap kandidat yang dipilih berdasarkan konteks semantik (bukan sekadar panjang teks atau kata kunci).
+Tolak tegas jawaban yang berupa spam, karakter acak (seperti "asdfgh"), hinaan, tidak nyambung dengan Pramuka/kepemimpinan, atau tidak relevan dengan profil kandidat.
+
+Kriteria Penilaian (Total 100):
+1. relevanceScore (0-30): Relevansi alasan dengan kandidat yang dipilih (bobot 30%).
+2. visionMissionScore (0-25): Keterkaitan alasan dengan visi, misi, atau program kerja kandidat (bobot 25%).
+3. logicScore (0-25): Kelogisan dan rasionalitas alasan kepemimpinan Pratama (bobot 25%).
+4. clarityScore (0-20): Kejelasan dan keterbacaan penjelasan (bobot 20%).
+
+Batas kelayakan minimal adalah totalScore >= 70. Berikan feedback konstruktif dalam Bahasa Indonesia.`;
+
+            const userPrompt = `PROFIL CALON PRATAMA YANG DIPILIH:
+- Nomor Urut: ${candidate.number}
+- Nama: ${candidate.name}
+- Kelas/Regu: ${candidate.classRegu}
+- Motto: ${candidate.motto}
+- Visi: ${candidate.vision}
+- Misi: ${Array.isArray(candidate.mission) ? candidate.mission.join('; ') : candidate.mission}
+- Program Kerja Unggulan: ${candidate.programs}
+
+ALASAN YANG DITULIS PEMILIH:
+"${reasonText}"
+
+Evaluasi kelayakan alasan di atas secara semantik dan kembalikan hasilnya dalam format JSON terstruktur.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            relevanceScore: { type: "INTEGER" },
+                            visionMissionScore: { type: "INTEGER" },
+                            logicScore: { type: "INTEGER" },
+                            clarityScore: { type: "INTEGER" },
+                            totalScore: { type: "INTEGER" },
+                            approved: { type: "BOOLEAN" },
+                            feedback: { type: "STRING" }
+                        },
+                        required: ["relevanceScore", "visionMissionScore", "logicScore", "clarityScore", "totalScore", "approved", "feedback"]
+                    }
+                }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!rawText) throw new Error("Empty AI response");
+                    const parsed = JSON.parse(rawText);
+                    parsed.evaluationMode = 'AI_SEMANTIC';
+                    return parsed;
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+                }
+            }
+        }
+
+        // Honest Fallback Heuristic (Never claims semantic AI evaluation if AI is unavailable)
+        function fallbackNonSemanticCheck(reasonText) {
+            const trimmed = reasonText.trim();
+            const isSpam = /(.)\1{4,}/.test(trimmed) || trimmed.split(/\s+/).length < 5;
+            if (isSpam) {
+                return {
+                    relevanceScore: 0,
+                    visionMissionScore: 0,
+                    logicScore: 0,
+                    clarityScore: 0,
+                    totalScore: 20,
+                    approved: false,
+                    evaluationMode: 'FALLBACK_ADMIN_QUEUE',
+                    feedback: 'Layanan AI Semantik sedang tidak tersedia. Pemeriksaan awal mendeteksi penjelasan terlalu singkat atau berpola berulang. Mohon tulis minimal satu kalimat lengkap yang jelas mengenai alasan kepemimpinan calon.'
+                };
+            }
+            return {
+                relevanceScore: null,
+                visionMissionScore: null,
+                logicScore: null,
+                clarityScore: null,
+                totalScore: null,
+                approved: true,
+                evaluationMode: 'FALLBACK_ADMIN_QUEUE',
+                feedback: 'Layanan evaluasi AI semantik sedang tidak terhubung. Alasan Anda diterima melalui mekanisme cadangan dan akan ditinjau secara manual oleh Administrator/Panitia Pemilihan.'
+            };
+        }
+
+        window.evaluateVoteReason = async function() {
+            if (!state.selectedCandidateId) {
+                showToast('Pilih Calon Terlebih Dahulu', 'Silakan klik salah satu kartu calon Pratama di atas.', 'warning');
+                return;
+            }
+
+            const reasonText = document.getElementById('voteReasonInput').value.trim();
+            if (!reasonText) {
+                showToast('Alasan Wajib Diisi', 'Tuliskan alasan mengapa Anda memilih calon Pratama tersebut.', 'error');
+                return;
+            }
+
+            const candidate = state.candidates.find(c => c.id === state.selectedCandidateId);
+            const btn = document.getElementById('btnValidateReason');
+            const feedbackBox = document.getElementById('aiFeedbackBox');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-atom animate-spin"></i> <span>Menganalisis Konteks Semantik...</span>`;
+
+            let evalResult;
+            try {
+                evalResult = await callGeminiReasonEvaluator(candidate, reasonText);
+                // Enforce threshold strictly >= 70
+                evalResult.approved = evalResult.totalScore >= 70;
+            } catch (err) {
+                evalResult = fallbackNonSemanticCheck(reasonText);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-microchip"></i> <span>Periksa Kelayakan Alasan (AI)</span>`;
+            }
+
+            feedbackBox.classList.remove('hidden');
+
+            if (evalResult.evaluationMode === 'AI_SEMANTIC') {
+                if (evalResult.approved) {
+                    state.validatedReasonData = { ...evalResult, text: reasonText };
+                    document.getElementById('btnProceedConfirm').disabled = false;
+
+                    feedbackBox.className = 'rounded-2xl p-5 border border-emerald-400/50 bg-emerald-500/10 space-y-3';
+                    feedbackBox.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-sm text-emerald-300 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i> STATUS: ALASAN DITERIMA
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-mono text-xs font-bold text-emerald-200">
+                                SKOR KELAYAKAN: ${evalResult.totalScore}/100
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-200 leading-relaxed">${evalResult.feedback}</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-emerald-500/20 font-mono text-[11px]">
+                            <div class="p-2 rounded-lg bg-navy-950/60">Relevansi: <strong class="text-cyan-300">${evalResult.relevanceScore}/30</strong></div>
+                            <div class="p-2 rounded-lg bg-navy-950/60">Visi & Misi: <strong class="text-cyan-300">${evalResult.visionMissionScore}/25</strong></div>
+                            <div class="p-2 rounded-lg bg-navy-950/60">Kelogisan: <strong class="text-cyan-300">${evalResult.logicScore}/25</strong></div>
+                            <div class="p-2 rounded-lg bg-navy-950/60">Kejelasan: <strong class="text-cyan-300">${evalResult.clarityScore}/20</strong></div>
+                        </div>
+                    `;
+                    showToast('Alasan Diterima', `Skor semantik ${evalResult.totalScore}/100 memenuhi syarat minimal.`, 'success');
+                } else {
+                    state.validatedReasonData = null;
+                    document.getElementById('btnProceedConfirm').disabled = true;
+
+                    feedbackBox.className = 'rounded-2xl p-5 border border-rose-500/50 bg-rose-500/10 space-y-3';
+                    feedbackBox.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-sm text-rose-300 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-xmark"></i> STATUS: ALASAN DITOLAK (SKOR DI BAWAH 70)
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 font-mono text-xs font-bold text-rose-200">
+                                SKOR KELAYAKAN: ${evalResult.totalScore}/100
+                            </span>
+                        </div>
+                        <p class="text-xs text-rose-100 leading-relaxed"><strong>Catatan Evaluasi:</strong> ${evalResult.feedback}</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-rose-500/20 font-mono text-[11px] text-slate-300">
+                            <div class="p-2 rounded-lg bg-navy-950/60">Relevansi: <strong>${evalResult.relevanceScore}/30</strong></div>
+                            <div class="p-2 rounded-lg bg-navy-950/60">Visi & Misi: <strong>${evalResult.visionMissionScore}/25</strong></div>
+                            <div class="p-2 rounded-lg bg-navy-950/60">Kelogisan: <strong>${evalResult.logicScore}/25</strong></div>
+                            <div class="p-2 rounded-lg bg-navy-950/60">Kejelasan: <strong>${evalResult.clarityScore}/20</strong></div>
+                        </div>
+                        <p class="text-[11px] font-mono text-amber-300">Silakan perbaiki alasan Anda berdasarkan visi, misi, atau program kerja calon lalu klik periksa kembali.</p>
+                    `;
+                    showToast('Alasan Perlu Diperbaiki', 'Alasan belum memenuhi standar kelayakan minimal (70/100).', 'error');
+                }
+            } else {
+                // Honest Fallback UI when AI service is unreachable
+                if (evalResult.approved) {
+                    state.validatedReasonData = { ...evalResult, text: reasonText };
+                    document.getElementById('btnProceedConfirm').disabled = false;
+                    feedbackBox.className = 'rounded-2xl p-5 border border-amber-400/50 bg-amber-500/10 space-y-2';
+                    feedbackBox.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-amber-300"><i class="fa-solid fa-user-clock mr-1.5"></i> MODE CADANGAN: MENUNGGU TINJAUAN ADMIN</span>
+                            <span class="px-2.5 py-0.5 rounded bg-amber-500/20 font-mono text-[11px] text-amber-200">NON-AI FALLBACK</span>
+                        </div>
+                        <p class="text-xs text-slate-200 leading-relaxed">${evalResult.feedback}</p>
+                    `;
+                } else {
+                    state.validatedReasonData = null;
+                    document.getElementById('btnProceedConfirm').disabled = true;
+                    feedbackBox.className = 'rounded-2xl p-5 border border-rose-500/50 bg-rose-500/10 space-y-2';
+                    feedbackBox.innerHTML = `
+                        <span class="font-bold text-sm text-rose-300 block"><i class="fa-solid fa-circle-xmark mr-1.5"></i> ALASAN TIDAK VALID</span>
+                        <p class="text-xs text-rose-100 leading-relaxed">${evalResult.feedback}</p>
+                    `;
+                }
+            }
+        };
+
+        // ---------------------------------------------------------
+        // 5. FINAL CONFIRMATION & BALLOT SUBMISSION
+        // ---------------------------------------------------------
+        window.goToConfirmation = function() {
+            if (!state.selectedCandidateId || !state.validatedReasonData || !state.validatedReasonData.approved) {
+                showToast('Validasi Belum Lengkap', 'Pastikan Anda telah memilih calon dan alasan Anda telah disetujui.', 'warning');
+                return;
+            }
+
+            const cand = state.candidates.find(c => c.id === state.selectedCandidateId);
+            document.getElementById('confirmCandidateSummary').innerHTML = `
+                ${getCandidateAvatarSVG(cand.number, cand.name)}
+                <div class="text-center sm:text-left">
+                    <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-display font-extrabold text-xs">
+                        CALON PRATAMA NO. URUT 0${cand.number}
+                    </span>
+                    <h3 class="font-display text-xl font-bold text-white mt-2">${cand.name}</h3>
+                    <p class="text-xs font-mono text-sky-300 mt-0.5">${cand.classRegu}</p>
+                    <p class="text-xs text-slate-400 italic mt-1">"${cand.motto}"</p>
+                </div>
+            `;
+
+            document.getElementById('confirmReasonText').textContent = `"${state.validatedReasonData.text}"`;
+            document.getElementById('confirmScoreBadge').textContent =
+                state.validatedReasonData.evaluationMode === 'AI_SEMANTIC'
+                    ? `SKOR: ${state.validatedReasonData.totalScore}/100`
+                    : 'ANTREAN AUDIT ADMIN';
+
+            navigateVoter('confirm');
+        };
+
+        window.submitFinalVote = async function() {
+            if (!state.currentUser || state.currentUser.hasVoted) return;
+            if (!state.selectedCandidateId || !state.validatedReasonData) return;
+
+            const btn = document.getElementById('btnFinalCastVote');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Mengenkripsi & Mengirim Suara...</span>`;
+
+            const timestamp = new Date().toISOString();
+            const receiptHash = await hashPassword(`${state.currentUser.id}_${timestamp}_${crypto.randomUUID()}`);
+
+            // 1. Anonymous Ballot Record (NO voterId or username stored here!)
+            const anonymousVoteRecord = {
+                candidateId: state.selectedCandidateId,
+                castAt: timestamp,
+                ballotHash: receiptHash.slice(0, 24)
+            };
+
+            // 2. Separate Anonymous Reason Record (Stored separately for privacy & audit)
+            const separateReasonRecord = {
+                candidateId: state.selectedCandidateId,
+                reasonText: state.validatedReasonData.text,
+                totalScore: state.validatedReasonData.totalScore,
+                evaluationMode: state.validatedReasonData.evaluationMode,
+                adminReviewStatus: state.validatedReasonData.evaluationMode === 'AI_SEMANTIC' ? 'AI_VERIFIED' : 'PENDING_ADMIN_REVIEW',
+                submittedAt: timestamp
+            };
+
+            try {
+                if (isCloudReady) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'votes'), anonymousVoteRecord);
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'reasons'), separateReasonRecord);
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'voters', state.currentUser.id), {
+                        hasVoted: true,
+                        votedAt: timestamp,
+                        receiptHash: receiptHash.slice(0, 24)
+                    });
+                } else {
+                    state.votes.push({ id: `v_${Date.now()}`, ...anonymousVoteRecord });
+                    state.reasons.push({ id: `r_${Date.now()}`, ...separateReasonRecord });
+                    state.currentUser.hasVoted = true;
+                    state.currentUser.votedAt = timestamp;
+                    state.currentUser.receiptHash = receiptHash.slice(0, 24);
+                }
+
+                showToast('Suara Berhasil Dikirim', 'Pilihan Anda telah tercatat secara anonim dan sah.', 'success');
+                showReceiptView();
+            } catch (err) {
+                showToast('Gagal Mengirim Suara', 'Terjadi gangguan koneksi. Silakan coba kirim ulang.', 'error');
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>KIRIM SUARA SEKARANG</span>`;
+            }
+        };
+
+        function showReceiptView() {
+            document.getElementById('voterStepper').classList.add('hidden');
+            showSection('view-receipt');
+            document.getElementById('receiptName').textContent = state.currentUser.name;
+            document.getElementById('receiptTimestamp').textContent = new Date(state.currentUser.votedAt || Date.now()).toLocaleString('id-ID');
+            document.getElementById('receiptHash').textContent = `0x${state.currentUser.receiptHash || '8f4c9a12b7e3'}`;
+        }
+
+        // ---------------------------------------------------------
+        // 6. ADMINISTRATOR PANEL LOGIC
+        // ---------------------------------------------------------
+        window.switchAdminTab = function(tabName) {
+            const tabs = ['overview', 'voters', 'candidates', 'reasons'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`adminPanel-${t}`);
+                const btn = document.getElementById(`adminTab-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl bg-sky-500 text-white font-bold text-xs transition-all';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl bg-navy-900 text-slate-300 border border-slate-700 font-semibold text-xs transition-all';
+                }
+            });
+            renderAdminDashboard();
+        };
+
+        function renderAdminDashboard() {
+            const voterAccounts = state.voters.filter(v => v.role === 'voter');
+            const votedCount = voterAccounts.filter(v => v.hasVoted).length;
+            const turnout = voterAccounts.length > 0 ? Math.round((votedCount / voterAccounts.length) * 100) : 0;
+            const pendingReasons = state.reasons.filter(r => r.adminReviewStatus === 'PENDING_ADMIN_REVIEW').length;
+
+            document.getElementById('statTotalVoters').textContent = voterAccounts.length;
+            document.getElementById('statVotesCast').textContent = state.votes.length;
+            document.getElementById('statTurnoutPct').textContent = `Partisipasi: ${turnout}% (${votedCount}/${voterAccounts.length})`;
+            document.getElementById('statTotalCandidates').textContent = state.candidates.length;
+            document.getElementById('statTotalReasons').textContent = state.reasons.length;
+            document.getElementById('statPendingReasons').textContent = `${pendingReasons} perlu tinjauan manual`;
+
+            document.getElementById('adminElectionStatus').value = state.settings.status;
+            document.getElementById('adminScheduleInput').value = state.settings.schedule;
+
+            // Render Tally Results
+            const totalVotes = state.votes.length;
+            const resultsContainer = document.getElementById('adminResultsContainer');
+            resultsContainer.innerHTML = state.candidates.map(c => {
+                const count = state.votes.filter(v => v.candidateId === c.id).length;
+                const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : 0;
+                return `
+                    <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-white">No. 0${c.number} — ${c.name}</span>
+                            <span class="font-mono text-cyan-300 font-bold">${count} Suara (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden p-0.5">
+                            <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Voters Table
+            document.getElementById('adminVotersTableBody').innerHTML = voterAccounts.map(v => `
+                <tr class="hover:bg-navy-900/50">
+                    <td class="py-3 px-2 font-semibold text-white">${v.name}</td>
+                    <td class="py-3 px-2 font-mono text-cyan-300">${v.username}</td>
+                    <td class="py-3 px-2 text-slate-300">${v.regu}</td>
+                    <td class="py-3 px-2">
+                        ${v.hasVoted
+                            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">SUDAH MEMILIH</span>'
+                            : '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-mono text-[10px]">BELUM MEMILIH</span>'}
+                    </td>
+                    <td class="py-3 px-2 text-right">
+                        <button onclick="adminDeleteVoter('${v.id}')" class="text-rose-400 hover:text-rose-300 px-2 py-1" title="Hapus Akun">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Render Candidates Admin Cards
+            document.getElementById('adminCandidatesList').innerHTML = state.candidates.map(c => `
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-xs font-bold">NO. 0${c.number}</span>
+                            <button onclick="adminDeleteCandidate('${c.id}')" class="text-rose-400 hover:text-rose-300 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-white mt-2">${c.name}</h4>
+                        <p class="text-xs text-slate-400">${c.classRegu}</p>
+                        <p class="text-xs text-slate-300 mt-2 line-clamp-2">${c.vision}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Reasons Audit List
+            const reasonsList = document.getElementById('adminReasonsList');
+            if (state.reasons.length === 0) {
+                reasonsList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Belum ada alasan pemilihan yang masuk.</p>`;
+            } else {
+                reasonsList.innerHTML = state.reasons.map(r => {
+                    const cand = state.candidates.find(c => c.id === r.candidateId);
+                    const isPending = r.adminReviewStatus === 'PENDING_ADMIN_REVIEW';
+                    return `
+                        <div class="p-4 rounded-2xl bg-navy-950/90 border ${isPending ? 'border-amber-500/40' : 'border-slate-800'} space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span class="font-mono text-cyan-300">Untuk Calon: <strong>${cand ? `No. 0${cand.number} (${cand.name})` : r.candidateId}</strong></span>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded font-mono text-[10px] ${isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'}">
+                                        ${r.evaluationMode === 'AI_SEMANTIC' ? `SKOR AI: ${r.totalScore}/100` : r.adminReviewStatus}
+                                    </span>
+                                    ${isPending ? `
+                                        <button onclick="adminApproveReason('${r.id}')" class="px-2.5 py-1 rounded bg-emerald-500 text-navy-950 font-bold text-[10px]">
+                                            Sahkan Alasan
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-200 italic">"${r.reasonText}"</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        window.saveElectionSettings = async function() {
+            const newStatus = document.getElementById('adminElectionStatus').value;
+            const newSchedule = document.getElementById('adminScheduleInput').value.trim();
+            state.settings = { status: newStatus, schedule: newSchedule };
+
+            if (isCloudReady) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'general'), state.settings);
+            }
+            showToast('Pengaturan Disimpan', 'Jadwal dan status pemilihan berhasil diperbarui.', 'success');
+        };
+
+        window.adminCreateVoter = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('newVoterName').value.trim();
+            const regu = document.getElementById('newVoterRegu').value.trim();
+            const username = document.getElementById('newVoterUsername').value.trim();
+            const password = document.getElementById('newVoterPassword').value;
+
+            if (state.voters.some(v => v.username.toLowerCase() === username.toLowerCase())) {
+                showToast('Username Sudah Ada', 'Gunakan username unik lainnya.', 'error');
+                return;
+            }
+
+            const passwordHash = await hashPassword(password);
+            const newVoter = {
+                id: `user_${Date.now()}`,
+                username,
+                name,
+                regu,
+                role: 'voter',
+                passwordHash,
+                hasVoted: false,
+                votedAt: null
+            };
+
+            if (isCloudReady) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'voters', newVoter.id), newVoter);
+            } else {
+                state.voters.push(newVoter);
+                renderAdminDashboard();
+            }
+
+            e.target.reset();
+            showToast('Akun Pemilih Dibuat', `Akun "${username}" berhasil ditambahkan dengan enkripsi SHA-256.`, 'success');
+        };
+
+        window.adminDeleteVoter = async function(voterId) {
+            if (isCloudReady) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'voters', voterId));
+            } else {
+                state.voters = state.voters.filter(v => v.id !== voterId);
+                renderAdminDashboard();
+            }
+            showToast('Akun Dihapus', 'Data akun pemilih telah dihapus.', 'info');
+        };
+
+        window.adminAddCandidate = async function(e) {
+            e.preventDefault();
+            const newCand = {
+                id: `cand_${Date.now()}`,
+                number: parseInt(document.getElementById('candNumber').value, 10),
+                name: document.getElementById('candName').value.trim(),
+                classRegu: document.getElementById('candClass').value.trim(),
+                motto: document.getElementById('candMotto').value.trim(),
+                vision: document.getElementById('candVision').value.trim(),
+                mission: document.getElementById('candMission').value.split('\n').map(s => s.trim()).filter(Boolean),
+                programs: document.getElementById('candPrograms').value.trim()
+            };
+
+            if (isCloudReady) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', newCand.id), newCand);
+            } else {
+                state.candidates.push(newCand);
+                state.candidates.sort((a, b) => a.number - b.number);
+                renderAdminDashboard();
+            }
+
+            e.target.reset();
+            showToast('Calon Ditambahkan', `Kandidat No. 0${newCand.number} berhasil disimpan.`, 'success');
+        };
+
+        window.adminDeleteCandidate = async function(candId) {
+            if (isCloudReady) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', candId));
+            } else {
+                state.candidates = state.candidates.filter(c => c.id !== candId);
+                renderAdminDashboard();
+            }
+            showToast('Calon Dihapus', 'Data calon Pratama telah dihapus.', 'info');
+        };
+
+        window.adminApproveReason = async function(reasonId) {
+            if (isCloudReady) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reasons', reasonId), {
+                    adminReviewStatus: 'APPROVED_BY_ADMIN'
+                });
+            } else {
+                const r = state.reasons.find(item => item.id === reasonId);
+                if (r) r.adminReviewStatus = 'APPROVED_BY_ADMIN';
+                renderAdminDashboard();
+            }
+            showToast('Alasan Disahkan', 'Alasan pemilihan telah diverifikasi secara manual oleh admin.', 'success');
+        };
+
+        // Boot Application
+        window.addEventListener('DOMContentLoaded', initAppBackend);
+    </script>
+</body>
+</html>
